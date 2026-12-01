@@ -1,0 +1,48 @@
+<section class="page-heading">
+  <div>
+    <a class="back-link" routerLink="/clientes">← Voltar para clientes</a>
+    <span class="eyebrow">GESTÃO DE CLIENTES</span>
+    <h1>{{ editando ? 'Editar cadastro' : 'Novo cadastro' }}</h1>
+    <p>Preencha os dados abaixo para {{ editando ? 'atualizar as informações do cliente' : 'adicionar um cliente à sua lista' }}.</p>
+  </div>
+</section>
+
+@if (carregando) {
+  <div class="state-card" role="status">Carregando cadastro...</div>
+} @else {
+  <form class="form-card" (ngSubmit)="salvar()" #cadastroForm="ngForm">
+    <div class="form-title">
+      <span class="form-icon" aria-hidden="true">♙</span>
+      <div><h2>Informações do cliente</h2><p>Os campos marcados com * são obrigatórios.</p></div>
+    </div>
+
+    @if (erro) {
+      <div class="alert-error" role="alert">{{ erro }}</div>
+    }
+
+    <div class="field-grid">
+      <label class="field field-wide">
+        <span>Nome completo <b>*</b></span>
+        <input type="text" name="nome" [(ngModel)]="nome" placeholder="Ex.: Ana Martins" autocomplete="name" required minlength="2">
+      </label>
+      <label class="field">
+        <span>E-mail <b>*</b></span>
+        <input type="email" name="email" [(ngModel)]="email" placeholder="ana&#64;exemplo.com" autocomplete="email" required email>
+      </label>
+      <label class="field">
+        <span>Telefone <small>(opcional)</small></span>
+        <input type="tel" name="telefone" [(ngModel)]="telefone" placeholder="(11) 99999-0000" autocomplete="tel">
+      </label>
+    </div>
+
+    <div class="form-footer">
+      <span class="form-hint"><span aria-hidden="true">i</span> Os dados ficam disponíveis na sua lista de clientes.</span>
+      <div class="form-actions">
+        <a class="button-secondary" routerLink="/clientes">Cancelar</a>
+        <button class="button-primary" type="submit" [disabled]="cadastroForm.invalid || salvando">
+          {{ salvando ? 'Salvando...' : editando ? 'Salvar alterações' : 'Salvar cadastro' }}
+        </button>
+      </div>
+    </div>
+  </form>
+}

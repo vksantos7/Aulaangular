@@ -1,0 +1,21 @@
+{
+"usuarios": [
+    {
+    "id": "1",
+    "nome": "João",
+    "email": "joao@email.com"
+    },
+    {
+    "id": "2",
+    "nome": "Maria",
+    "email": "maria@email.com"
+    },
+    {
+    "nome": "ana martins",
+    "email": "ana@exemplo.com",
+    "telefone": "(11)9990000",
+    "id": "scGa3kFHsSw"
+    }
+],
+"$schema": "./node_modules/json-server/schema.json"
+}

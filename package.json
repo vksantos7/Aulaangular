@@ -6,7 +6,8 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "api": "json-server db.json --port 3001"
   },
   "private": true,
   "packageManager": "npm@11.15.0",
@@ -24,8 +25,11 @@
     "@angular/build": "^22.3.0",
     "@angular/cli": "^22.3.0",
     "@angular/compiler-cli": "^22.3.0",
+    "axios": "^1.21.1",
     "jsdom": "^31.0.0",
+    "json-server": "^1.0.0-beta.15",
     "prettier": "^3.8.1",
+    "react-router-dom": "^7.18.7",
     "typescript": "~6.0.2",
     "vitest": "^5.0.0"
   }

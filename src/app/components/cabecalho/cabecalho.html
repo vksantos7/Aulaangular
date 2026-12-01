@@ -1,0 +1,15 @@
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" routerLink="/" aria-label="BlueDesk - início">
+      <span class="brand-mark" aria-hidden="true">B</span>
+      <span>BlueDesk<span class="brand-dot">.</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Navegação principal">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Visão geral</a>
+      <a routerLink="/clientes" routerLinkActive="active">Clientes</a>
+    </nav>
+    <a class="header-action" routerLink="/cadastro">
+      <span aria-hidden="true">+</span> Novo cadastro
+    </a>
+  </div>
+</header>

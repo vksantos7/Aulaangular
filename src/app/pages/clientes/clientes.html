@@ -1,0 +1,69 @@
+<section class="page-heading">
+  <div>
+    <span class="eyebrow">SUA BASE DE CONTATOS</span>
+    <h1>Clientes</h1>
+    <p>Consulte, edite e mantenha seus cadastros organizados.</p>
+  </div>
+  <a class="button-primary" routerLink="/cadastro"><span aria-hidden="true">＋</span> Novo cliente</a>
+</section>
+
+<section class="list-card">
+  <div class="list-toolbar">
+    <div>
+      <h2>Todos os clientes <span class="count">{{ clientes.length }}</span></h2>
+      <p>Informações cadastradas na sua base.</p>
+    </div>
+    <label class="search-box">
+      <span aria-hidden="true">⌕</span>
+      <input type="search" name="busca" [(ngModel)]="busca" placeholder="Buscar por nome ou e-mail" aria-label="Buscar clientes">
+    </label>
+  </div>
+
+  @if (erro) {
+    <div class="alert-error" role="alert">{{ erro }}</div>
+  }
+  @if (mensagem) {
+    <div class="alert-success" role="status">{{ mensagem }}</div>
+  }
+
+  @if (carregando) {
+    <div class="empty-state" role="status"><span class="loading-mark">◌</span><strong>Carregando clientes...</strong></div>
+  } @else if (clientesFiltrados.length === 0) {
+    <div class="empty-state">
+      <span class="empty-icon" aria-hidden="true">{{ busca ? '⌕' : '＋' }}</span>
+      <strong>{{ busca ? 'Nenhum resultado encontrado' : 'Sua lista está pronta para começar' }}</strong>
+      <p>{{ busca ? 'Tente buscar por outro nome, e-mail ou telefone.' : 'Cadastre seu primeiro cliente para organizar os contatos por aqui.' }}</p>
+      @if (!busca) {
+        <a class="button-primary" routerLink="/cadastro">Cadastrar primeiro cliente</a>
+      }
+    </div>
+  } @else {
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>CLIENTE</th><th>TELEFONE</th><th>STATUS</th><th class="actions-heading">AÇÕES</th></tr></thead>
+        <tbody>
+          @for (cliente of clientesFiltrados; track cliente.id) {
+            <tr>
+              <td>
+                <div class="client-cell">
+                  <span class="avatar">{{ cliente.nome.slice(0, 1).toUpperCase() }}</span>
+                  <span><strong>{{ cliente.nome }}</strong><small>{{ cliente.email }}</small></span>
+                </div>
+              </td>
+              <td class="phone-cell">{{ cliente.telefone || '—' }}</td>
+              <td><span class="status-pill"><span></span> Cadastrado</span></td>
+              <td class="row-actions">
+                <a [routerLink]="['/cadastro', cliente.id]" [attr.aria-label]="'Editar ' + cliente.nome">Editar</a>
+                <button type="button" (click)="remover(cliente)" [attr.aria-label]="'Remover ' + cliente.nome">Remover</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  @if (!carregando && clientes.length > 0) {
+    <div class="list-footer">Exibindo {{ clientesFiltrados.length }} de {{ clientes.length }} clientes</div>
+  }
+</section>
